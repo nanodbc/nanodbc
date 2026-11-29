@@ -12,4 +12,4 @@ To report a vulnerability please email me at [amy@lexicalunit.com](mailto:amy@le
 
 Thank you to everyone who has reported a security issue:
 
-- [Daniel Fernández](https://github.com/danielfernandez) for reporting heap out-of-bounds reads when converting bound column data ([GHSA-gpwv-v25q-2phf](https://github.com/nanodbc/nanodbc/security/advisories/GHSA-gpwv-v25q-2phf), CVE-2026-105955).
+- Daniel Fernández Bleda for reporting heap out-of-bounds reads when converting bound column data ([GHSA-gpwv-v25q-2phf](https://github.com/nanodbc/nanodbc/security/advisories/GHSA-gpwv-v25q-2phf), CVE-2026-105955).
