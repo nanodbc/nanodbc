@@ -1,11 +1,11 @@
 var classnanodbc_1_1catalog =
 [
+    [ "tables", "classnanodbc_1_1catalog_1_1tables.html", "classnanodbc_1_1catalog_1_1tables" ],
     [ "columns", "classnanodbc_1_1catalog_1_1columns.html", "classnanodbc_1_1catalog_1_1columns" ],
     [ "primary_keys", "classnanodbc_1_1catalog_1_1primary__keys.html", "classnanodbc_1_1catalog_1_1primary__keys" ],
-    [ "procedure_columns", "classnanodbc_1_1catalog_1_1procedure__columns.html", "classnanodbc_1_1catalog_1_1procedure__columns" ],
-    [ "procedures", "classnanodbc_1_1catalog_1_1procedures.html", "classnanodbc_1_1catalog_1_1procedures" ],
     [ "table_privileges", "classnanodbc_1_1catalog_1_1table__privileges.html", "classnanodbc_1_1catalog_1_1table__privileges" ],
-    [ "tables", "classnanodbc_1_1catalog_1_1tables.html", "classnanodbc_1_1catalog_1_1tables" ],
+    [ "procedures", "classnanodbc_1_1catalog_1_1procedures.html", "classnanodbc_1_1catalog_1_1procedures" ],
+    [ "procedure_columns", "classnanodbc_1_1catalog_1_1procedure__columns.html", "classnanodbc_1_1catalog_1_1procedure__columns" ],
     [ "catalog", "classnanodbc_1_1catalog.html#a4b71970dd11d1282219cc31601c716ad", null ],
     [ "find_tables", "classnanodbc_1_1catalog.html#ac4f2db0d3196bf23d4f2d616b9e0587a", null ],
     [ "find_table_privileges", "classnanodbc_1_1catalog.html#ad92eb3f9de024d44b345966a960bf452", null ],

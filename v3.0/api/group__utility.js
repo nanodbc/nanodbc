@@ -40,11 +40,11 @@ var group__utility =
       [ "resource_", "classnanodbc_1_1attribute.html#a3a7fb68752263b6ae6c9e73e626136c5", null ],
       [ "value_ptr_", "classnanodbc_1_1attribute.html#a8515d403d6b18fa0f078a6a3031cb895", null ]
     ] ],
-    [ "nanodbc::is_string", "group__utility.html#ga760a20555544c0fc6216af324608e768", null ],
-    [ "nanodbc::is_owning_string", "group__utility.html#ga499ec7698e939aaebce38d7c589165eb", null ],
-    [ "nanodbc::is_character", "group__utility.html#gad7cf2de219584c83b42d7f5c080b6c10", null ],
-    [ "nanodbc::enable_if_string", "group__utility.html#gaa71399b3cec4cb83b8535b484b353167", null ],
-    [ "nanodbc::enable_if_character", "group__utility.html#ga1b90c7b474327527614db2632e3fb48a", null ],
+    [ "nanodbc::is_string", "group__utility.html#ga234c2b92221fa11ad6b51918cc8c11a9", null ],
+    [ "nanodbc::is_owning_string", "group__utility.html#ga61d90fb96afd42fa219e88fc647601fe", null ],
+    [ "nanodbc::is_character", "group__utility.html#ga102008c42c221cd3b69bcb466e15a58b", null ],
+    [ "nanodbc::enable_if_string", "group__utility.html#ga6e719f0b8d6ff76e151a52f5f383c5e5", null ],
+    [ "nanodbc::enable_if_character", "group__utility.html#gad845f135d8b079ca5f46887da60f21c6", null ],
     [ "nanodbc::is_string_v", "group__utility.html#ga58f9ccff993c6711eb6c7dace6ec06cf", null ],
     [ "nanodbc::is_owning_string_v", "group__utility.html#ga42fe30fefac3d80df3ab976c795c44af", null ],
     [ "nanodbc::is_character_v", "group__utility.html#gaa2b1684c0321b7ec283c5f01199e70d4", null ]

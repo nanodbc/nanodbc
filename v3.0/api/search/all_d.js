@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['name_0',['name',['../classnanodbc_1_1implementation__row__descriptor.html#a205ff84a163ae2a9bc7ce5435ec90922',1,'nanodbc::implementation_row_descriptor::name()'],['../structnanodbc_1_1datasource.html#ad1faa06235baf4be58719907bc6fdfba',1,'nanodbc::datasource::name'],['../structnanodbc_1_1driver.html#a199181975093cc309564d0de3b296c71',1,'nanodbc::driver::name']]],
+  ['name_0',['name',['../structnanodbc_1_1driver.html#a199181975093cc309564d0de3b296c71',1,'nanodbc::driver::name'],['../structnanodbc_1_1datasource.html#ad1faa06235baf4be58719907bc6fdfba',1,'nanodbc::datasource::name'],['../classnanodbc_1_1implementation__row__descriptor.html#a205ff84a163ae2a9bc7ce5435ec90922',1,'nanodbc::implementation_row_descriptor::name()']]],
   ['nanodbc_1',['nanodbc',['../namespacenanodbc.html',1,'nanodbc'],['../index.html',1,'nanodbc']]],
   ['nanodbc_2eh_2',['nanodbc.h',['../nanodbc_8h.html',1,'']]],
   ['nanodbc_3a_3adetail_3',['detail',['../namespacenanodbc_1_1detail.html',1,'nanodbc']]],
@@ -17,7 +17,7 @@ var searchData=
   ['non_20string_20values_14',['Binding multiple non-string values',['../group__bind__multi.html',1,'']]],
   ['null_5faccess_5ferror_15',['null_access_error',['../classnanodbc_1_1null__access__error.html',1,'nanodbc']]],
   ['null_5ftype_16',['null_type',['../namespacenanodbc.html#ad8979d857f720c78b74ab44d16a5f7d1',1,'nanodbc']]],
-  ['nullable_17',['nullable',['../classnanodbc_1_1catalog_1_1procedure__columns.html#aa362f054a618d5eaf7af59bd68edd723',1,'nanodbc::catalog::procedure_columns::nullable()'],['../classnanodbc_1_1catalog_1_1columns.html#a89adcbcb8698c4365066a14438bd7dba',1,'nanodbc::catalog::columns::nullable()'],['../classnanodbc_1_1implementation__row__descriptor.html#a72f53939797e165640d235ddd9dead01',1,'nanodbc::implementation_row_descriptor::nullable(short record) const -&gt; short']]],
+  ['nullable_17',['nullable',['../classnanodbc_1_1implementation__row__descriptor.html#a72f53939797e165640d235ddd9dead01',1,'nanodbc::implementation_row_descriptor::nullable()'],['../classnanodbc_1_1catalog_1_1columns.html#a89adcbcb8698c4365066a14438bd7dba',1,'nanodbc::catalog::columns::nullable()'],['../classnanodbc_1_1catalog_1_1procedure__columns.html#aa362f054a618d5eaf7af59bd68edd723',1,'nanodbc::catalog::procedure_columns::nullable()']]],
   ['num_5fprec_5fradix_18',['num_prec_radix',['../classnanodbc_1_1implementation__row__descriptor.html#a5aa06d6c7eaf8d3c494f3b1807230b2d',1,'nanodbc::implementation_row_descriptor']]],
   ['numeric_5fprecision_5fradix_19',['numeric_precision_radix',['../classnanodbc_1_1catalog_1_1columns.html#a3025408df3ed506759739ee6a415e70a',1,'nanodbc::catalog::columns::numeric_precision_radix()'],['../classnanodbc_1_1catalog_1_1procedure__columns.html#a99b5b3ef80a73492e31d8dc44cd5fc2b',1,'nanodbc::catalog::procedure_columns::numeric_precision_radix()']]]
 ];

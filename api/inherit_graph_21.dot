@@ -5,5 +5,5 @@ digraph "Graphical Class Hierarchy"
   edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
   node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
   rankdir="LR";
-  Node0 [id="Node000000",label="nanodbc::implementation\l_row_descriptor",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$classnanodbc_1_1implementation__row__descriptor.html",tooltip="Provides access to metadata in the Implementation Row Descriptor (IRD) implicitly allocated for a pre..."];
+  Node0 [id="Node000000",label="nanodbc::detail::hold\l_column_value\< T \>",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$structnanodbc_1_1detail_1_1hold__column__value.html",tooltip=" "];
 }

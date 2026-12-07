@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['statement_0',['statement',['../classnanodbc_1_1statement.html',1,'nanodbc']]]
+  ['result_0',['result',['../classnanodbc_1_1result.html',1,'nanodbc']]],
+  ['result_5fiterator_1',['result_iterator',['../classnanodbc_1_1result__iterator.html',1,'nanodbc']]]
 ];

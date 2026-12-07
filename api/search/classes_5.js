@@ -1,7 +1,6 @@
 var searchData=
 [
-  ['implementation_5frow_5fdescriptor_0',['implementation_row_descriptor',['../classnanodbc_1_1implementation__row__descriptor.html',1,'nanodbc']]],
-  ['index_5frange_5ferror_1',['index_range_error',['../classnanodbc_1_1index__range__error.html',1,'nanodbc']]],
-  ['is_5foptional_2',['is_optional',['../structnanodbc_1_1detail_1_1is__optional.html',1,'nanodbc::detail']]],
-  ['is_5foptional_3c_20std_3a_3aoptional_3c_20t_20_3e_20_3e_3',['is_optional&lt; std::optional&lt; T &gt; &gt;',['../structnanodbc_1_1detail_1_1is__optional_3_01std_1_1optional_3_01T_01_4_01_4.html',1,'nanodbc::detail']]]
+  ['hold_5fcolumn_5fvalue_0',['hold_column_value',['../structnanodbc_1_1detail_1_1hold__column__value.html',1,'nanodbc::detail']]],
+  ['hold_5fcolumn_5fvalue_3c_20std_3a_3aany_20_3e_1',['hold_column_value&lt; std::any &gt;',['../structnanodbc_1_1detail_1_1hold__column__value_3_01std_1_1any_01_4.html',1,'nanodbc::detail']]],
+  ['hold_5fcolumn_5fvalue_3c_20std_3a_3avariant_3c_20ts_2e_2e_2e_20_3e_20_3e_2',['hold_column_value&lt; std::variant&lt; Ts... &gt; &gt;',['../structnanodbc_1_1detail_1_1hold__column__value_3_01std_1_1variant_3_01Ts_8_8_8_01_4_01_4.html',1,'nanodbc::detail']]]
 ];

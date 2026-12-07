@@ -391,7 +391,34 @@ Some ODBC connection attributes govern how the connection is made, so they have 
 
 Allocating a connection and setting attributes on it by hand before calling ``connect()`` does not work, and is not meant to: ``connect()`` frees the handle it is given and allocates another, so anything set on the old one goes with it. The overloads above are how the ordering is expressed.
 
-An attribute's value may be an integer, as a ``std::uintptr_t``, or a string or a binary buffer, which it holds for as long as the attribute lives.
+An attribute's value may be an integer, as a ``std::intptr_t`` or ``std::uintptr_t``, or a string or a binary buffer, which it holds for as long as the attribute lives.
+
+Other attributes can change on a connection that is already open. ``set_attribute()`` sets one after connecting, for example to hand the driver a new access token with the ODBC 4.0 attributes ``SQL_ATTR_CREDENTIALS`` and ``SQL_ATTR_REFRESH_CONNECTION``, so the connection outlives the token it was opened with. Not every driver manager defines them yet, and the format of the credentials string is the driver's; the example uses the Databricks driver's. A string value is a ``std::string``, except where ``UNICODE`` is defined, as CMake does for Visual C++ builds with ``NANODBC_ENABLE_UNICODE``; there it is a ``nanodbc::string``:
+
+.. code-block:: cpp
+
+    #include <nanodbc/nanodbc.h>
+    #include <cstdint>
+    #include <sql.h>
+    #include <sqlext.h>
+    #include <string>
+
+    #ifndef SQL_ATTR_CREDENTIALS
+    #define SQL_ATTR_CREDENTIALS 122
+    #endif
+    #ifndef SQL_ATTR_REFRESH_CONNECTION
+    #define SQL_ATTR_REFRESH_CONNECTION 123
+    #endif
+    #ifndef SQL_REFRESH_NOW
+    #define SQL_REFRESH_NOW -1
+    #endif
+
+    void renew(nanodbc::connection& conn, std::string const& token)
+    {
+        conn.set_attribute({SQL_ATTR_CREDENTIALS, SQL_NTS, "Auth_AccessToken=" + token + ";"});
+        conn.set_attribute(
+            {SQL_ATTR_REFRESH_CONNECTION, SQL_IS_INTEGER, static_cast<std::intptr_t>(SQL_REFRESH_NOW)});
+    }
 
 ******************************************************************************
 Threads

@@ -65,9 +65,10 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"classnanodbc_1_1statement.html#a9929d7a8fc4894b9c731e76dabf06b50",
-"structnanodbc_1_1timestampoffset.html"
+"classnanodbc_1_1statement.html#a9250225dd987193086d0e180e07383e6",
+"structnanodbc_1_1timestamp.html#a6d1ef94ca614b995aea22d1b82da1270"
 ];
 
-var SYNCONMSG = 'click to disable panel synchronisation';
-var SYNCOFFMSG = 'click to enable panel synchronisation';
+var SYNCONMSG = 'click to disable panel synchronization';
+var SYNCOFFMSG = 'click to enable panel synchronization';
+var LISTOFALLMEMBERS = 'List of all members';

@@ -22,6 +22,7 @@ var classnanodbc_1_1connection =
     [ "transactions", "classnanodbc_1_1connection.html#a564de75940e4b0a66f43ed41f2b81234", null ],
     [ "native_dbc_handle", "classnanodbc_1_1connection.html#a8e3dc671bebf509c752da9e94bbc7e0b", null ],
     [ "native_env_handle", "classnanodbc_1_1connection.html#a2305a05f13ecef5093e312661b429f47", null ],
+    [ "set_attribute", "classnanodbc_1_1connection.html#ac2588c66db3c78d87513df4b2ed99d07", null ],
     [ "get_info", "classnanodbc_1_1connection.html#aaa9d4619442694c11b26e3a044a8e839", null ],
     [ "dbms_name", "classnanodbc_1_1connection.html#a39d2e978322f4f8c24ece6641169fd30", null ],
     [ "dbms_version", "classnanodbc_1_1connection.html#ad1d7d8901d376a3d451a49220e2c2b3c", null ],

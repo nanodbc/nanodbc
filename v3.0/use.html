@@ -5,9 +5,9 @@
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Develop" href="develop.html"><link rel="prev" title="Install" href="install.html">
 
-    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
-        <title>Use - nanodbc 3.0.8 documentation</title>
-      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=649a27d8" />
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Use - nanodbc 3.0.9 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="_static/nanodbc.css?v=61d87426" />
@@ -231,7 +231,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">nanodbc 3.0.8 documentation</div></a>
+      <a href="index.html"><div class="brand">nanodbc 3.0.9 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -252,7 +252,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
   
-  <span class="sidebar-brand-text">nanodbc 3.0.8 documentation</span>
+  <span class="sidebar-brand-text">nanodbc 3.0.9 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -642,7 +642,32 @@
 </pre></div>
 </div>
 <p>Allocating a connection and setting attributes on it by hand before calling <code class="docutils literal notranslate"><span class="pre">connect()</span></code> does not work, and is not meant to: <code class="docutils literal notranslate"><span class="pre">connect()</span></code> frees the handle it is given and allocates another, so anything set on the old one goes with it. The overloads above are how the ordering is expressed.</p>
-<p>An attribute’s value may be an integer, as a <code class="docutils literal notranslate"><span class="pre">std::uintptr_t</span></code>, or a string or a binary buffer, which it holds for as long as the attribute lives.</p>
+<p>An attribute’s value may be an integer, as a <code class="docutils literal notranslate"><span class="pre">std::intptr_t</span></code> or <code class="docutils literal notranslate"><span class="pre">std::uintptr_t</span></code>, or a string or a binary buffer, which it holds for as long as the attribute lives.</p>
+<p>Other attributes can change on a connection that is already open. <code class="docutils literal notranslate"><span class="pre">set_attribute()</span></code> sets one after connecting, for example to hand the driver a new access token with the ODBC 4.0 attributes <code class="docutils literal notranslate"><span class="pre">SQL_ATTR_CREDENTIALS</span></code> and <code class="docutils literal notranslate"><span class="pre">SQL_ATTR_REFRESH_CONNECTION</span></code>, so the connection outlives the token it was opened with. Not every driver manager defines them yet, and the format of the credentials string is the driver’s; the example uses the Databricks driver’s. A string value is a <code class="docutils literal notranslate"><span class="pre">std::string</span></code>, except where <code class="docutils literal notranslate"><span class="pre">UNICODE</span></code> is defined, as CMake does for Visual C++ builds with <code class="docutils literal notranslate"><span class="pre">NANODBC_ENABLE_UNICODE</span></code>; there it is a <code class="docutils literal notranslate"><span class="pre">nanodbc::string</span></code>:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;nanodbc/nanodbc.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstdint&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;sql.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;sqlext.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+
+<span class="cp">#ifndef SQL_ATTR_CREDENTIALS</span>
+<span class="cp">#define SQL_ATTR_CREDENTIALS 122</span>
+<span class="cp">#endif</span>
+<span class="cp">#ifndef SQL_ATTR_REFRESH_CONNECTION</span>
+<span class="cp">#define SQL_ATTR_REFRESH_CONNECTION 123</span>
+<span class="cp">#endif</span>
+<span class="cp">#ifndef SQL_REFRESH_NOW</span>
+<span class="cp">#define SQL_REFRESH_NOW -1</span>
+<span class="cp">#endif</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">renew</span><span class="p">(</span><span class="n">nanodbc</span><span class="o">::</span><span class="n">connection</span><span class="o">&amp;</span><span class="w"> </span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">token</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">conn</span><span class="p">.</span><span class="n">set_attribute</span><span class="p">({</span><span class="n">SQL_ATTR_CREDENTIALS</span><span class="p">,</span><span class="w"> </span><span class="n">SQL_NTS</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Auth_AccessToken=&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">token</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;;&quot;</span><span class="p">});</span>
+<span class="w">    </span><span class="n">conn</span><span class="p">.</span><span class="n">set_attribute</span><span class="p">(</span>
+<span class="w">        </span><span class="p">{</span><span class="n">SQL_ATTR_REFRESH_CONNECTION</span><span class="p">,</span><span class="w"> </span><span class="n">SQL_IS_INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">intptr_t</span><span class="o">&gt;</span><span class="p">(</span><span class="n">SQL_REFRESH_NOW</span><span class="p">)});</span>
+<span class="p">}</span>
+</pre></div>
+</div>
 </section>
 <section id="threads">
 <h2>Threads<a class="headerlink" href="#threads" title="Link to this heading">¶</a></h2>
@@ -1057,7 +1082,7 @@
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=8f547cfa"></script>
+</div><script src="_static/documentation_options.js?v=2b2cf8e3"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

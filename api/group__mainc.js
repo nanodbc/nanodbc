@@ -132,6 +132,7 @@ var group__mainc =
       [ "transactions", "classnanodbc_1_1connection.html#a564de75940e4b0a66f43ed41f2b81234", null ],
       [ "native_dbc_handle", "classnanodbc_1_1connection.html#a8e3dc671bebf509c752da9e94bbc7e0b", null ],
       [ "native_env_handle", "classnanodbc_1_1connection.html#a2305a05f13ecef5093e312661b429f47", null ],
+      [ "set_attribute", "classnanodbc_1_1connection.html#ac2588c66db3c78d87513df4b2ed99d07", null ],
       [ "get_info", "classnanodbc_1_1connection.html#aaa9d4619442694c11b26e3a044a8e839", null ],
       [ "dbms_name", "classnanodbc_1_1connection.html#a39d2e978322f4f8c24ece6641169fd30", null ],
       [ "dbms_version", "classnanodbc_1_1connection.html#ad1d7d8901d376a3d451a49220e2c2b3c", null ],
@@ -243,6 +244,14 @@ var group__mainc =
       [ "updatable", "classnanodbc_1_1implementation__row__descriptor.html#a9ba83442affe6fcba63f945c56cc856e", null ]
     ] ],
     [ "nanodbc::catalog", "classnanodbc_1_1catalog.html", [
+      [ "tables", "classnanodbc_1_1catalog_1_1tables.html", [
+        [ "next", "classnanodbc_1_1catalog_1_1tables.html#a5315f75223a7ce90b4fcff38e03ee355", null ],
+        [ "table_catalog", "classnanodbc_1_1catalog_1_1tables.html#a1322c3bbfbd4500aef0c7655d172b5b0", null ],
+        [ "table_schema", "classnanodbc_1_1catalog_1_1tables.html#af38adabf52d3dc10178704c5f5a551d3", null ],
+        [ "table_name", "classnanodbc_1_1catalog_1_1tables.html#a10115337bee64ff69a3808f12819f8a1", null ],
+        [ "table_type", "classnanodbc_1_1catalog_1_1tables.html#adb13cff21e59c6f534ee426d5b35ddd0", null ],
+        [ "table_remarks", "classnanodbc_1_1catalog_1_1tables.html#aceecf984de3a6cec736b2cf68f656042", null ]
+      ] ],
       [ "columns", "classnanodbc_1_1catalog_1_1columns.html", [
         [ "next", "classnanodbc_1_1catalog_1_1columns.html#a81a4fc993319b106131a8f2c23874042", null ],
         [ "table_catalog", "classnanodbc_1_1catalog_1_1columns.html#a21b22abe9b7ac3cec9d6ddbd25b56a3f", null ],
@@ -273,6 +282,24 @@ var group__mainc =
         [ "column_number", "classnanodbc_1_1catalog_1_1primary__keys.html#a433cd68a00686979966c4c9a0cf3efc4", null ],
         [ "primary_key_name", "classnanodbc_1_1catalog_1_1primary__keys.html#a97c3ac806273deb1b5ecaea3eb67721f", null ]
       ] ],
+      [ "table_privileges", "classnanodbc_1_1catalog_1_1table__privileges.html", [
+        [ "next", "classnanodbc_1_1catalog_1_1table__privileges.html#a4960cb6d0edfa988ad3dbdf2940e0c93", null ],
+        [ "table_catalog", "classnanodbc_1_1catalog_1_1table__privileges.html#aa1212da091b4c95b680a4de4c4906927", null ],
+        [ "table_schema", "classnanodbc_1_1catalog_1_1table__privileges.html#a75049bbc32d7a4e4c53a3723f3859da3", null ],
+        [ "table_name", "classnanodbc_1_1catalog_1_1table__privileges.html#aac883f1373e4e6d9965f93cdff781a79", null ],
+        [ "grantor", "classnanodbc_1_1catalog_1_1table__privileges.html#a2b49c7a12f7e7ce3ea2c4f7106635245", null ],
+        [ "grantee", "classnanodbc_1_1catalog_1_1table__privileges.html#ab14ef42b52e2694e836d01105224d815", null ],
+        [ "privilege", "classnanodbc_1_1catalog_1_1table__privileges.html#a0a6b85672d5d8be8766a78c087f32d47", null ],
+        [ "is_grantable", "classnanodbc_1_1catalog_1_1table__privileges.html#ae281289d9513f9af912d3de4a7e1f113", null ]
+      ] ],
+      [ "procedures", "classnanodbc_1_1catalog_1_1procedures.html", [
+        [ "next", "classnanodbc_1_1catalog_1_1procedures.html#acfcffd677570ffcb534f134f15a6d562", null ],
+        [ "procedure_catalog", "classnanodbc_1_1catalog_1_1procedures.html#a99a2461d24a04d62aef848983db4edac", null ],
+        [ "procedure_schema", "classnanodbc_1_1catalog_1_1procedures.html#a15a8c3590403497a5eea0d139bb41fe7", null ],
+        [ "procedure_name", "classnanodbc_1_1catalog_1_1procedures.html#a00ad3c682475c760ba52c0439fe17ccc", null ],
+        [ "procedure_remarks", "classnanodbc_1_1catalog_1_1procedures.html#abaf73f6d7a5dae001e53c9ddd10cdd89", null ],
+        [ "procedure_type", "classnanodbc_1_1catalog_1_1procedures.html#a06658d9c606e81cfdf0340dd395429a8", null ]
+      ] ],
       [ "procedure_columns", "classnanodbc_1_1catalog_1_1procedure__columns.html", [
         [ "next", "classnanodbc_1_1catalog_1_1procedure__columns.html#a07dc78024cd41bcac4b012eb4cf3c10d", null ],
         [ "procedure_catalog", "classnanodbc_1_1catalog_1_1procedure__columns.html#a7b049cf68af7fb9a311964d5b5c20d98", null ],
@@ -294,32 +321,6 @@ var group__mainc =
         [ "char_octet_length", "classnanodbc_1_1catalog_1_1procedure__columns.html#a7084d4181f5e3b55f2149f076ca1ac1a", null ],
         [ "ordinal_position", "classnanodbc_1_1catalog_1_1procedure__columns.html#a0653c9b8c4b127a400e969df1b543ef9", null ],
         [ "is_nullable", "classnanodbc_1_1catalog_1_1procedure__columns.html#a9cbb3ebb439645992f48c1781fa6cc69", null ]
-      ] ],
-      [ "procedures", "classnanodbc_1_1catalog_1_1procedures.html", [
-        [ "next", "classnanodbc_1_1catalog_1_1procedures.html#acfcffd677570ffcb534f134f15a6d562", null ],
-        [ "procedure_catalog", "classnanodbc_1_1catalog_1_1procedures.html#a99a2461d24a04d62aef848983db4edac", null ],
-        [ "procedure_schema", "classnanodbc_1_1catalog_1_1procedures.html#a15a8c3590403497a5eea0d139bb41fe7", null ],
-        [ "procedure_name", "classnanodbc_1_1catalog_1_1procedures.html#a00ad3c682475c760ba52c0439fe17ccc", null ],
-        [ "procedure_remarks", "classnanodbc_1_1catalog_1_1procedures.html#abaf73f6d7a5dae001e53c9ddd10cdd89", null ],
-        [ "procedure_type", "classnanodbc_1_1catalog_1_1procedures.html#a06658d9c606e81cfdf0340dd395429a8", null ]
-      ] ],
-      [ "table_privileges", "classnanodbc_1_1catalog_1_1table__privileges.html", [
-        [ "next", "classnanodbc_1_1catalog_1_1table__privileges.html#a4960cb6d0edfa988ad3dbdf2940e0c93", null ],
-        [ "table_catalog", "classnanodbc_1_1catalog_1_1table__privileges.html#aa1212da091b4c95b680a4de4c4906927", null ],
-        [ "table_schema", "classnanodbc_1_1catalog_1_1table__privileges.html#a75049bbc32d7a4e4c53a3723f3859da3", null ],
-        [ "table_name", "classnanodbc_1_1catalog_1_1table__privileges.html#aac883f1373e4e6d9965f93cdff781a79", null ],
-        [ "grantor", "classnanodbc_1_1catalog_1_1table__privileges.html#a2b49c7a12f7e7ce3ea2c4f7106635245", null ],
-        [ "grantee", "classnanodbc_1_1catalog_1_1table__privileges.html#ab14ef42b52e2694e836d01105224d815", null ],
-        [ "privilege", "classnanodbc_1_1catalog_1_1table__privileges.html#a0a6b85672d5d8be8766a78c087f32d47", null ],
-        [ "is_grantable", "classnanodbc_1_1catalog_1_1table__privileges.html#ae281289d9513f9af912d3de4a7e1f113", null ]
-      ] ],
-      [ "tables", "classnanodbc_1_1catalog_1_1tables.html", [
-        [ "next", "classnanodbc_1_1catalog_1_1tables.html#a5315f75223a7ce90b4fcff38e03ee355", null ],
-        [ "table_catalog", "classnanodbc_1_1catalog_1_1tables.html#a1322c3bbfbd4500aef0c7655d172b5b0", null ],
-        [ "table_schema", "classnanodbc_1_1catalog_1_1tables.html#af38adabf52d3dc10178704c5f5a551d3", null ],
-        [ "table_name", "classnanodbc_1_1catalog_1_1tables.html#a10115337bee64ff69a3808f12819f8a1", null ],
-        [ "table_type", "classnanodbc_1_1catalog_1_1tables.html#adb13cff21e59c6f534ee426d5b35ddd0", null ],
-        [ "table_remarks", "classnanodbc_1_1catalog_1_1tables.html#aceecf984de3a6cec736b2cf68f656042", null ]
       ] ],
       [ "catalog", "classnanodbc_1_1catalog.html#a4b71970dd11d1282219cc31601c716ad", null ],
       [ "find_tables", "classnanodbc_1_1catalog.html#ac4f2db0d3196bf23d4f2d616b9e0587a", null ],
