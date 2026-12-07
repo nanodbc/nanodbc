@@ -171,9 +171,8 @@ jobs:
           sudo apt-get -o DPkg::Lock::Timeout=120 update
           sudo apt-get -o DPkg::Lock::Timeout=120 install -y ccache clang libclang-rt-dev libc++-dev libc++abi-dev llvm \
             unixodbc-dev odbc-postgresql libsqliteodbc
-          curl https://packages.microsoft.com/keys/microsoft.asc | sudo apt-key add -
-          curl "https://packages.microsoft.com/config/ubuntu/$(lsb_release -rs)/prod.list" \
-            | sudo tee /etc/apt/sources.list.d/mssql-release.list
+          curl -fsSL -o /tmp/packages-microsoft-prod.deb "https://packages.microsoft.com/config/ubuntu/$(lsb_release -rs)/packages-microsoft-prod.deb"
+          sudo dpkg -i /tmp/packages-microsoft-prod.deb
           sudo apt-get -o DPkg::Lock::Timeout=120 update
           sudo ACCEPT_EULA=Y apt-get -o DPkg::Lock::Timeout=120 install -y msodbcsql17
           sudo odbcinst -i -d -f /usr/share/sqliteodbc/unixodbc.ini
@@ -454,11 +453,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install
         run: |
+          curl -fsSL -o /tmp/packages-microsoft-prod.deb "https://packages.microsoft.com/config/ubuntu/$(lsb_release -rs)/packages-microsoft-prod.deb"
+          dpkg -i /tmp/packages-microsoft-prod.deb
           apt-get -o DPkg::Lock::Timeout=120 update
-          curl https://packages.microsoft.com/keys/microsoft.asc | apt-key add -
-          curl https://packages.microsoft.com/config/ubuntu/$(lsb_release -rs)/prod.list > /etc/apt/sources.list.d/mssql-release.list
           ACCEPT_EULA=Y apt-get -o DPkg::Lock::Timeout=120 install -y ccache unixodbc-dev msodbcsql18
-        shell: sudo bash {0}
+        shell: sudo bash -e {0}
       - name: Restore compiled objects
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -615,15 +614,17 @@ jobs:
           apt-get -o DPkg::Lock::Timeout=120 install -y ccache unixodbc unixodbc-dev odbcinst unzip libfbclient2
         shell: sudo bash {0}
       # The driver loads libfbclient by its unversioned name, which only the development
-      # package carries, so the link is made rather than pulling the headers in for it.
+      # package carries, so the link is made rather than pulling the headers in for it. The
+      # path is spelled out because the package has a second copy in a directory of its own,
+      # where the loader does not look.
       - name: Install the Firebird ODBC driver
         run: |
           curl -fsSL -o /tmp/firebird-odbc.zip https://github.com/FirebirdSQL/firebird-odbc-driver/releases/download/v3-0-1-release/linux_libs.zip
           unzip -oq /tmp/firebird-odbc.zip -d /tmp/firebird-odbc
           sudo mkdir -p /opt/firebird-odbc/lib
           sudo cp /tmp/firebird-odbc/Release_x86_64/libOdbcFb.so /opt/firebird-odbc/lib/
-          libdir=$(dirname "$(find /usr/lib -name libfbclient.so.2 | head -1)")
-          sudo ln -sf "${libdir}/libfbclient.so.2" "${libdir}/libfbclient.so"
+          sudo ln -sf libfbclient.so.2 /usr/lib/x86_64-linux-gnu/libfbclient.so
+          ls -lL /usr/lib/x86_64-linux-gnu/libfbclient.so
           sudo ldconfig
           printf '[Firebird]\nDescription=Firebird ODBC Driver\nDriver=/opt/firebird-odbc/lib/libOdbcFb.so\n' \
             | sudo odbcinst -i -d -r
