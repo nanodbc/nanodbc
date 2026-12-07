@@ -419,11 +419,17 @@ struct timestampoffset
 ///
 /// Callers should create attributes using the 3 argument constructor.
 /// First argument is the Attribute argument to the ODBC API call -
-//  `SQLSetConnectAttr`, or `SQLSetStmtAttr`.  The second is the StringLength,
-//  and the third is used to inform the ValuePtr argument.  This argument,
+/// `SQLSetConnectAttr`, or `SQLSetStmtAttr`.  The second is the StringLength,
+/// and the third is used to inform the ValuePtr argument.  This argument,
 /// a std::variant, is a type safe union of std::vector<uint8_t> ( binary
-/// buffer payloads ), nanodbc::string ( string payloads ), or std::(u)intptr_t,
+/// buffer payloads ), a string ( string payloads ), or std::(u)intptr_t,
 /// for both u/int payloads, as well as pointers to more generic buffers.
+///
+/// A string payload is a `std::string`, except where `UNICODE` is defined, as
+/// CMake does for Visual C++ builds with `NANODBC_ENABLE_UNICODE`: there the
+/// ODBC call maps to its wide version and the payload is a `nanodbc::string`.
+/// A Unicode build accepts either type, so the compiler does not catch the
+/// wrong one, and the driver may then read past the end of the string.
 ///
 /// See https://learn.microsoft.com/en-us/sql/odbc/reference/syntax/sqlsetconnectattr-function
 class attribute
