@@ -2240,6 +2240,21 @@ struct test_case_fixture : public base_test_fixture
         set_autocommit(SQL_AUTOCOMMIT_ON);
     }
 
+    // An attribute set on the open connection is what the driver reports back.
+    void test_set_attribute()
+    {
+        auto connection = connect();
+        auto const dbc = static_cast<SQLHDBC>(connection.native_dbc_handle());
+        for (std::uintptr_t const value : {SQL_AUTOCOMMIT_OFF, SQL_AUTOCOMMIT_ON})
+        {
+            connection.set_attribute({SQL_ATTR_AUTOCOMMIT, SQL_IS_UINTEGER, value});
+            SQLUINTEGER read = value == SQL_AUTOCOMMIT_ON ? SQL_AUTOCOMMIT_OFF : SQL_AUTOCOMMIT_ON;
+            REQUIRE(SQL_SUCCEEDED(
+                SQLGetConnectAttr(dbc, SQL_ATTR_AUTOCOMMIT, &read, SQL_IS_UINTEGER, nullptr)));
+            REQUIRE(read == value);
+        }
+    }
+
     // A long column is read in fixed-size pieces with repeated SQLGetData calls, 1024
     // bytes at a time narrow and 512 characters wide. Lengths either side of both are
     // where a piece gets dropped, repeated or double counted.

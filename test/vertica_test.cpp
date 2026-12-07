@@ -203,6 +203,11 @@ TEST_CASE_METHOD(vertica_fixture, "test_transaction", "[vertica][transaction]")
     test_transaction();
 }
 
+TEST_CASE_METHOD(vertica_fixture, "test_set_attribute", "[vertica][connection][attributes]")
+{
+    test_set_attribute();
+}
+
 TEST_CASE_METHOD(vertica_fixture, "test_blob_binary", "[vertica][blob][binary]")
 {
     test_blob_binary();

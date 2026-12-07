@@ -478,6 +478,11 @@ TEST_CASE_METHOD(
     test_transaction_restores_autocommit();
 }
 
+TEST_CASE_METHOD(postgresql_fixture, "test_set_attribute", "[postgresql][connection][attributes]")
+{
+    test_set_attribute();
+}
+
 TEST_CASE_METHOD(
     postgresql_fixture,
     "test_long_text_chunk_boundaries",

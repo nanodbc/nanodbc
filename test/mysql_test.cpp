@@ -499,6 +499,11 @@ TEST_CASE_METHOD(mysql_fixture, "test_transaction_restores_autocommit", "[mysql]
     test_transaction_restores_autocommit();
 }
 
+TEST_CASE_METHOD(mysql_fixture, "test_set_attribute", "[mysql][connection][attributes]")
+{
+    test_set_attribute();
+}
+
 TEST_CASE_METHOD(mysql_fixture, "test_long_text_chunk_boundaries", "[mysql][result][string]")
 {
     test_long_text_chunk_boundaries();

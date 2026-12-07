@@ -1313,6 +1313,11 @@ TEST_CASE_METHOD(mssql_fixture, "test_transaction_restores_autocommit", "[mssql]
     test_transaction_restores_autocommit();
 }
 
+TEST_CASE_METHOD(mssql_fixture, "test_set_attribute", "[mssql][connection][attributes]")
+{
+    test_set_attribute();
+}
+
 TEST_CASE_METHOD(mssql_fixture, "test_long_text_chunk_boundaries", "[mssql][result][string]")
 {
     test_long_text_chunk_boundaries();

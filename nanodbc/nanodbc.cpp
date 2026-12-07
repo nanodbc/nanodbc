@@ -1426,6 +1426,11 @@ public:
             NANODBC_THROW_DATABASE_ERROR(dbc_, SQL_HANDLE_DBC);
     }
 
+    void set_attribute(connection::attribute const& attr)
+    {
+        set_attribute(attr.attribute_, attr.string_length_, attr.value_ptr_);
+    }
+
 #if !defined(NANODBC_DISABLE_ASYNC) && defined(SQL_ATTR_ASYNC_DBC_EVENT)
     void enable_async(void* event_handle)
     {
@@ -1528,7 +1533,7 @@ public:
                 is_async = true;
             }
 #endif
-            this->set_attribute(attr.attribute_, attr.string_length_, attr.value_ptr_);
+            this->set_attribute(attr);
         }
 
         RETCODE rc = SQL_SUCCESS;
@@ -1600,7 +1605,7 @@ public:
                 is_async = true;
             }
 #endif
-            this->set_attribute(attr.attribute_, attr.string_length_, attr.value_ptr_);
+            this->set_attribute(attr);
         }
 
         RETCODE rc = SQL_SUCCESS;
@@ -6118,6 +6123,11 @@ void* connection::native_dbc_handle() const noexcept
 void* connection::native_env_handle() const noexcept
 {
     return impl_->native_env_handle();
+}
+
+void connection::set_attribute(attribute const& attr)
+{
+    impl_->set_attribute(attr);
 }
 
 string connection::dbms_name() const

@@ -1,5 +1,9 @@
 # ChangeLog
 
+## Unreleased
+
+- `connection::set_attribute` sets an attribute on an open connection, such as new credentials with `SQL_ATTR_CREDENTIALS`. [`#588`](https://github.com/nanodbc/nanodbc/pull/588)
+
 ## v3.0.8
 
 - Binding `bool` builds where `bool` is wider than a byte, as on PowerPC Darwin. [`#579`](https://github.com/nanodbc/nanodbc/issues/579)

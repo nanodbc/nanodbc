@@ -33,6 +33,11 @@ TEST_CASE_METHOD(firebird_fixture, "test_driver_info", "[firebird][driver][metad
     test_driver_info();
 }
 
+TEST_CASE_METHOD(firebird_fixture, "test_set_attribute", "[firebird][connection][attributes]")
+{
+    test_set_attribute();
+}
+
 TEST_CASE_METHOD(firebird_fixture, "test_datasources", "[firebird][datasources]")
 {
     test_datasources();
