@@ -1,6 +1,6 @@
 # ChangeLog
 
-## Unreleased
+## v3.0.9
 
 - `connection::set_attribute` sets an attribute on an open connection, such as new credentials with `SQL_ATTR_CREDENTIALS`. [`#588`](https://github.com/nanodbc/nanodbc/pull/588)
 
