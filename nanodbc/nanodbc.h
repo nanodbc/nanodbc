@@ -1856,6 +1856,21 @@ public:
     /// \brief Returns the native ODBC environment handle.
     [[nodiscard]] void* native_env_handle() const noexcept;
 
+    /// \brief Sets an attribute on the connected connection, calling `SQLSetConnectAttr`.
+    ///
+    /// For example, it hands the driver new credentials with `SQL_ATTR_CREDENTIALS` and applies
+    /// them with `SQL_ATTR_REFRESH_CONNECTION`. Attributes needed before connecting go to
+    /// connect(), which reallocates the handle and so drops any set here earlier. Attributes
+    /// nanodbc manages itself, such as autocommit within a transaction or async, are not meant
+    /// to be changed here. A string value is a `std::string`, except where `UNICODE` is defined,
+    /// as CMake does for Visual C++ builds with `NANODBC_ENABLE_UNICODE`: there the call maps to
+    /// `SQLSetConnectAttrW` and the value is a `nanodbc::string`, as for the attributes passed to
+    /// connect().
+    /// \param attr The attribute and its value.
+    /// \throws database_error
+    /// \see connect(), attribute
+    void set_attribute(attribute const& attr);
+
     /// \brief Returns information from the ODBC connection as a string or fixed-size value.
     /// The general information about the driver and data source associated
     /// with a connection is obtained using `SQLGetInfo` function.

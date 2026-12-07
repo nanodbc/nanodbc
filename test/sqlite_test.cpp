@@ -570,6 +570,11 @@ TEST_CASE_METHOD(sqlite_fixture, "test_transaction_restores_autocommit", "[sqlit
     test_transaction_restores_autocommit();
 }
 
+TEST_CASE_METHOD(sqlite_fixture, "test_set_attribute", "[sqlite][connection][attributes]")
+{
+    test_set_attribute();
+}
+
 TEST_CASE_METHOD(sqlite_fixture, "test_long_text_chunk_boundaries", "[sqlite][result][string]")
 {
     test_long_text_chunk_boundaries();

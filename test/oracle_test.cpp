@@ -274,6 +274,11 @@ TEST_CASE_METHOD(oracle_fixture, "test_transaction_restores_autocommit", "[oracl
     test_transaction_restores_autocommit();
 }
 
+TEST_CASE_METHOD(oracle_fixture, "test_set_attribute", "[oracle][connection][attributes]")
+{
+    test_set_attribute();
+}
+
 TEST_CASE_METHOD(oracle_fixture, "test_null", "[oracle][null]")
 {
     test_null();
