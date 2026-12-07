@@ -1318,6 +1318,23 @@ TEST_CASE_METHOD(mssql_fixture, "test_set_attribute", "[mssql][connection][attri
     test_set_attribute();
 }
 
+TEST_CASE_METHOD(mssql_fixture, "test_set_attribute_string", "[mssql][connection][attributes]")
+{
+    auto connection = connect();
+    // Two catalogs, so that at least one differs from the one the connection starts in.
+    for (nanodbc::string const& catalog :
+         {nanodbc::string(NANODBC_TEXT("tempdb")), nanodbc::string(NANODBC_TEXT("master"))})
+    {
+#ifdef UNICODE
+        nanodbc::string const& value = catalog;
+#else
+        std::string const value(catalog.begin(), catalog.end());
+#endif
+        connection.set_attribute({SQL_ATTR_CURRENT_CATALOG, SQL_NTS, value});
+        REQUIRE(connection.catalog_name() == catalog);
+    }
+}
+
 TEST_CASE_METHOD(mssql_fixture, "test_long_text_chunk_boundaries", "[mssql][result][string]")
 {
     test_long_text_chunk_boundaries();

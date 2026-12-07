@@ -415,7 +415,14 @@ Other attributes can change on a connection that is already open. ``set_attribut
 
     void renew(nanodbc::connection& conn, std::string const& token)
     {
-        conn.set_attribute({SQL_ATTR_CREDENTIALS, SQL_NTS, "Auth_AccessToken=" + token + ";"});
+        std::string const credentials = "Auth_AccessToken=" + token + ";";
+    #ifdef UNICODE
+        // The driver reads a wide string here. Copying each char is enough for an ASCII token.
+        nanodbc::string const value(credentials.begin(), credentials.end());
+    #else
+        std::string const& value = credentials;
+    #endif
+        conn.set_attribute({SQL_ATTR_CREDENTIALS, SQL_NTS, value});
         conn.set_attribute(
             {SQL_ATTR_REFRESH_CONNECTION, SQL_IS_INTEGER, static_cast<std::intptr_t>(SQL_REFRESH_NOW)});
     }
