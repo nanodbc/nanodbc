@@ -179,7 +179,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install MySQL ${{ matrix.mysql }}
-        uses: ankane/setup-mysql@19fbb7ee54446ac7f3aed34db192ec70dbec6092 # v1
+        uses: ankane/setup-mysql@d771aa74d6ea539d50a55296b7d18ac9feb9fd23 # v1
         with:
           database: nanodbc
           mysql-version: ${{ matrix.mysql }}
